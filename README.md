@@ -191,10 +191,19 @@ Antigravity was used to build the project, including scaffolding the Express API
 
 ### Code0 tasks
 
-#### task
+## Code0 tasks
 
-#### how Code0 helped
+### 1. Access control review
+- **How Code0 helped:** Reviewed the entry APIs for cross-user access. It found that all entry routes require authentication, and that read, update and delete check ownership. It found no cross-user access issue.
+- **What I verified:** I checked the authentication middleware in `entryRoutes.js`, the `findOwnedEntry` check in `entryController.js` and the existing cross-user test.
+- **Outcome:** No code change was needed for access control.
 
-#### what I verified
+### 2. Test coverage
+- **How Code0 helped:** Compared the tests with the routes and validators and listed missing cases, including unauthenticated update and delete, unknown entry IDs and update validation. I then used it to add tests for the high priority cases.
+- **What I verified:** I reviewed the new tests and ran `npm test`.
+- **Outcome:** Added [number] tests. [passed]/[total] tests pass. The medium and low priority cases are still to be added.
 
-#### outcome
+### 3. Refactoring the update logic
+- **How Code0 helped:** Suggested replacing the repeated field checks in `updateEntry` with a `mergeEntryPayload` helper.
+- **What I verified:** I compared the field list with the old code and ran the tests after the change.
+- **Outcome:** The update logic is shorter and the API behaves the same in the tests.
